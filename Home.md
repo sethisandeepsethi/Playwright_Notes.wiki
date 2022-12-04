@@ -32,3 +32,19 @@
 
 > TIP: Add `// @ts-check` at the start of each test file when using JavaScript in VS Code to get automatic type checking.
 
+# Assertions
+
+## Soft Assertions
+Failed soft assertions do not terminate test execution, but mark the test as failed.
+
+`// Make a few checks that will not stop the test when failed...`
+
+`await expect.soft(page.locator('#status')).toHaveText('Success');`
+
+`await expect.soft(page.locator('#eta')).toHaveText('1 day');`
+
+> **NOTE**: At any point during test execution, you can check whether there were any soft assertion failures:
+
+> `// Avoid running further if there were soft assertion failures.`
+
+> `expect(test.info().errors).toHaveLength(0);`
